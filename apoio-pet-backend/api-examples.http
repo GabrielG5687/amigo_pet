@@ -1,0 +1,198 @@
+### Variáveis
+@baseUrl = http://localhost:3000
+@token = seu_token_aqui
+
+### ========================================
+### AUTENTICAÇÃO
+### ========================================
+
+### Login Admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@apoiopet.com",
+  "senha": "admin123"
+}
+
+### Login Voluntário
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "voluntario1@apoiopet.com",
+  "senha": "voluntario123"
+}
+
+### Registrar Novo Usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "novo@apoiopet.com",
+  "nome": "Novo Usuário",
+  "senha": "senha123",
+  "role": "voluntario",
+  "telefone": "(11) 96666-6666"
+}
+
+### ========================================
+### ANIMAIS
+### ========================================
+
+### Listar Todos os Animais (Público)
+GET {{baseUrl}}/animals
+
+### Listar Animais Disponíveis (Público)
+GET {{baseUrl}}/animals/available
+
+### Buscar Animal por ID (Público)
+GET {{baseUrl}}/animals/uuid-do-animal
+
+### Criar Animal (Protegido)
+POST {{baseUrl}}/animals
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nome": "Bolinha",
+  "idade": 2,
+  "descricao": "Cachorro muito amigável e brincalhão",
+  "imagem": "https://images.unsplash.com/photo-1543466835-00a7907e9de1",
+  "status": "disponivel"
+}
+
+### Atualizar Animal (Protegido)
+PATCH {{baseUrl}}/animals/uuid-do-animal
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "adotado"
+}
+
+### Deletar Animal (Protegido)
+DELETE {{baseUrl}}/animals/uuid-do-animal
+Authorization: Bearer {{token}}
+
+### ========================================
+### USUÁRIOS
+### ========================================
+
+### Listar Todos os Usuários (Protegido)
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Buscar Usuário por ID (Protegido)
+GET {{baseUrl}}/users/uuid-do-usuario
+Authorization: Bearer {{token}}
+
+### Criar Usuário (Admin)
+POST {{baseUrl}}/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "email": "usuario@apoiopet.com",
+  "nome": "Usuário Teste",
+  "senha": "senha123",
+  "role": "voluntario",
+  "telefone": "(11) 95555-5555"
+}
+
+### Atualizar Usuário (Protegido)
+PATCH {{baseUrl}}/users/uuid-do-usuario
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "telefone": "(11) 94444-4444"
+}
+
+### Deletar Usuário (Admin)
+DELETE {{baseUrl}}/users/uuid-do-usuario
+Authorization: Bearer {{token}}
+
+### ========================================
+### DENÚNCIAS
+### ========================================
+
+### Listar Todas as Denúncias (Protegido)
+GET {{baseUrl}}/denuncias
+Authorization: Bearer {{token}}
+
+### Buscar Denúncia por ID (Protegido)
+GET {{baseUrl}}/denuncias/uuid-da-denuncia
+Authorization: Bearer {{token}}
+
+### Criar Denúncia (Protegido)
+POST {{baseUrl}}/denuncias
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "descricao": "Animal abandonado em situação precária na rua",
+  "local": "Rua das Flores, 123 - Centro",
+  "data": "2024-10-31",
+  "status": "pendente"
+}
+
+### Atualizar Denúncia (Protegido)
+PATCH {{baseUrl}}/denuncias/uuid-da-denuncia
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "em_analise"
+}
+
+### Deletar Denúncia (Protegido)
+DELETE {{baseUrl}}/denuncias/uuid-da-denuncia
+Authorization: Bearer {{token}}
+
+### ========================================
+### DOAÇÕES
+### ========================================
+
+### Listar Todas as Doações (Público)
+GET {{baseUrl}}/doacoes
+
+### Buscar Doação por ID (Público)
+GET {{baseUrl}}/doacoes/uuid-da-doacao
+
+### Criar Doação (Protegido)
+POST {{baseUrl}}/doacoes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeDoador": "Maria Santos",
+  "valor": 150.00,
+  "data": "2024-10-31",
+  "observacao": "Doação mensal"
+}
+
+### Criar Doação de Item (Protegido)
+POST {{baseUrl}}/doacoes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeDoador": "João Silva",
+  "itemDoado": "Ração para cães 15kg",
+  "data": "2024-10-31",
+  "observacao": "Doação de ração"
+}
+
+### Atualizar Doação (Protegido)
+PATCH {{baseUrl}}/doacoes/uuid-da-doacao
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "observacao": "Doação atualizada"
+}
+
+### Deletar Doação (Protegido)
+DELETE {{baseUrl}}/doacoes/uuid-da-doacao
+Authorization: Bearer {{token}}

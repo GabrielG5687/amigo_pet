@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #FFF8F0; /* Bege clarinho */
+    color: #333333; /* Cinza escuro */
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: #F4A261; /* Laranja aconchegante */
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background-color: #E8904D;
+  }
+  
+  .btn-secondary {
+    background-color: #2A9D8F; /* Verde suave */
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #1F7A6F;
+  }
+  
+  .btn-outline {
+    border: 2px solid #F4A261;
+    color: #F4A261;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+  }
+  
+  .btn-outline:hover {
+    background-color: #F4A261;
+    color: white;
+  }
+  
+  .btn-success {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-success:hover {
+    background-color: #45a049;
+  }
+  
+  .btn-error {
+    background-color: #E76F51;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-error:hover {
+    background-color: #d85a3d;
+  }
+  
+  .card {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(141, 110, 99, 0.1); /* Sombra com marrom claro */
+    padding: 1.5rem;
+    transition: box-shadow 0.2s;
+    border: 1px solid rgba(141, 110, 99, 0.1);
+  }
+  
+  .card:hover {
+    box-shadow: 0 10px 15px -3px rgba(141, 110, 99, 0.15);
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1px solid #8D6E63; /* Marrom claro */
+    border-radius: 0.5rem;
+    outline: none;
+    transition: all 0.2s;
+    background-color: white;
+  }
+  
+  .input-field:focus {
+    border-color: #F4A261; /* Laranja aconchegante */
+    box-shadow: 0 0 0 2px rgba(244, 162, 97, 0.2);
+  }
+  
+  .alert-success {
+    background-color: rgba(76, 175, 80, 0.1);
+    border: 1px solid #4CAF50;
+    color: #2e7d32;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+  
+  .alert-error {
+    background-color: rgba(231, 111, 81, 0.1);
+    border: 1px solid #E76F51;
+    color: #c62828;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+}
